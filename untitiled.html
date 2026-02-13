@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>will you be my Valentine? ❤️</title>
+    <!-- Font & minimal style -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: default;
+        }
+        body {
+            background: linear-gradient(145deg, #ffe6f0 0%, #ffd9e8 100%);
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* floating heart balloons — pure css shapes + animation */
+        .heart-balloon {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #ff4d6d;
+            transform: rotate(45deg);
+            border-radius: 50% 50% 0 50%;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6), 0 8px 15px rgba(255, 80, 120, 0.3);
+            animation: float 12s infinite ease-in-out;
+            z-index: 5;
+        }
+        .heart-balloon::before {
+            content: "❤️";
+            position: absolute;
+            top: -18px;
+            left: 8px;
+            font-size: 28px;
+            transform: rotate(-45deg);
+            opacity: 0.9;
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.05));
+        }
+        /* string like a balloon */
+        .heart-balloon::after {
+            content: "~";
+            position: absolute;
+            bottom: -24px;
+            left: 16px;
+            font-size: 28px;
+            color: #b37b7b;
+            transform: rotate(-45deg) scaleX(1.5);
+            font-weight: 300;
+            text-shadow: 0 2px 3px rgba(0,0,0,0.1);
+        }
+
+        @keyframes float {
+            0% { transform: rotate(45deg) translateY(0px) translateX(0px); }
+            25% { transform: rotate(50deg) translateY(-18px) translateX(12px); }
+            50% { transform: rotate(40deg) translateY(-30px) translateX(-8px); }
+            75% { transform: rotate(55deg) translateY(-12px) translateX(18px); }
+            100% { transform: rotate(45deg) translateY(0px) translateX(0px); }
+        }
+
+        /* main card – clean and centered */
+        .valentine-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 48px 24px 48px 24px;
+            padding: 40px 30px;
+            max-width: 600px;
+            width: 85%;
+            box-shadow: 0 20px 40px rgba(220, 80, 120, 0.25);
+            border: 2px solid rgba(255, 220, 240, 0.9);
+            text-align: center;
+            z-index: 50;
+            transition: all 0.2s ease;
+        }
+        .question {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #9d174d;
+            text-shadow: 2px 2px 0 rgba(255,255,255,0.6);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            word-break: break-word;
+        }
+        .heart-icons {
+            font-size: 2.2rem;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 6px 10px #ffb3c6);
+        }
+        .button-pair {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin-top: 25px;
+            position: relative;
+            flex-wrap: wrap;
+        }
+        .btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 60px;
+            background: white;
+            box-shadow: 0 10px 0 #ac3f4b, 0 12px 20px rgba(180, 60, 80, 0.3);
+            color: #b13b4b;
+            letter-spacing: 2px;
+            transition: all 0.08s linear;
+            border: 2px solid #fff9fb;
+            cursor: pointer;
+            transform: scale(1);
+        }
+        .btn:hover {
+            transform: scale(0.98);
+            box-shadow: 0 6px 0 #ac3f4b, 0 12px 20px rgba(180, 60, 80, 0.3);
+        }
+        .btn-yes {
+            background: #ffb3c6;
+            color: #770024;
+            box-shadow: 0 10px 0 #9e4a5b, 0 12px 20px rgba(200, 70, 100, 0.4);
+        }
+        .btn-no {
+            background: #fce1e6;
+            color: #9e4a5b;
+            box-shadow: 0 10px 0 #966b73, 0 12px 20px rgba(120, 70, 80, 0.3);
+            position: relative;
+        }
+        /* hidden message – appears after yes */
+        .love-message {
+            margin-top: 35px;
+            background: rgba(255, 245, 248, 0.9);
+            padding: 24px 18px;
+            border-radius: 50px 20px 50px 20px;
+            backdrop-filter: blur(4px);
+            border: 2px dashed #ff99aa;
+            color: #831d3a;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.5;
+            display: none;
+            word-break: break-word;
+            box-shadow: 0 10px 25px rgba(255, 140, 170, 0.3);
+        }
+        .love-message span {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .show-message {
+            display: block !important;
+        }
+        .sub-date {
+            font-size: 1.2rem;
+            margin-top: 12px;
+            color: #c4455a;
+            font-weight: 600;
+        }
+        /* hide initial */
+        .hidden-init {
+            display: none;
+        }
+        /* responsive */
+        @media (max-width: 500px) {
+            .valentine-card { padding: 30px 20px; }
+            .question { font-size: 1.9rem; }
+            .btn { font-size: 1.8rem; padding: 12px 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- moving heart balloons will be injected via JS to move & multiply -->
+    <div id="balloon-container" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events: none; z-index: 1;"></div>
+
+    <!-- main card -->
+    <div class="valentine-card" id="valentineCard">
+        <div class="heart-icons">❤️ 🎈 ❤️ 🎈 ❤️</div>
+        <div class="question" id="questionText">
+            will you be my Valentine?
+        </div>
+        <!-- Yes / No button area -->
+        <div class="button-pair" id="buttonPair">
+            <button class="btn btn-yes" id="yesBtn">YES</button>
+            <button class="btn btn-no" id="noBtn">NO</button>
+        </div>
+        <!-- secret love message (hidden at first) -->
+        <div id="loveMessage" class="love-message">
+            <span>❤️ I know you would say yes. ❤️</span>
+            I love you so much our mommy! <br>
+            Happy Valentine's my forever Valentine date.
+            <div class="sub-date">💕 forever & always 💕</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // ---------- 1. CREATE FLOATING HEART BALLOONS (css shaped) ----------
+            const container = document.getElementById('balloon-container');
+            const balloonCount = 22; // nice amount floating around
+
+            function createHeartBalloon() {
+                const heart = document.createElement('div');
+                heart.className = 'heart-balloon';
+                
+                // random starting positions (cover whole viewport)
+                const startX = Math.random() * 100; // vw
+                const startY = Math.random() * 100; // vh
+                heart.style.left = startX + '%';
+                heart.style.top = startY + '%';
+                
+                // random size variation (between 0.8 and 1.8)
+                const scale = 0.8 + Math.random() * 1.0;
+                heart.style.transform = `rotate(45deg) scale(${scale})`;
+                // random animation duration between 10s and 22s
+                const floatDuration = 10 + Math.random() * 14;
+                heart.style.animation = `float ${floatDuration}s infinite ease-in-out`;
+                // slight delay so they don't all move together
+                heart.style.animationDelay = (Math.random() * 5) + 's';
+                
+                // different pink/red variations
+                const hue = Math.floor(Math.random() * 20) + 335; // pink-red range
+                heart.style.background = `hsl(${hue}, 85%, 70%)`;
+                
+                container.appendChild(heart);
+            }
+
+            for (let i = 0; i < balloonCount; i++) {
+                createHeartBalloon();
+            }
+
+            // ---------- 2. BUTTON EVASION: "NO" BUTTON MOVES AWAY ON HOVER/TOUCH ----------
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const loveMsg = document.getElementById('loveMessage');
+            const questionEl = document.getElementById('questionText');
+            const buttonPair = document.getElementById('buttonPair');
+
+            // function to move the No button to a random position inside buttonPair area
+            // but stay within viewport and not overlap Yes button completely
+            function moveNoButton() {
+                const parent = buttonPair;
+                const parentRect = parent.getBoundingClientRect();
+                const noRect = noBtn.getBoundingClientRect();
+                const yesRect = yesBtn.getBoundingClientRect();
+
+                // max position offsets relative to parent (left, top)
+                // we want it to be inside the parent area, but can 'escape' a bit outside? 
+                // keep within viewport and parent padding
+                const maxX = parentRect.width - noRect.width - 10;  // 10px margin
+                const maxY = parentRect.height - noRect.height - 10;
+
+                // generate random position within parent, but also sometimes move further if needed
+                let newX = Math.max(5, Math.min(maxX, Math.random() * maxX * 1.2));
+                let newY = Math.max(5, Math.min(maxY, Math.random() * maxY * 1.4));
+
+                // Edge check: avoid covering yes button? but it's fun.
+                // apply position relative to parent
+                noBtn.style.position = 'relative';
+                noBtn.style.left = newX + 'px';
+                noBtn.style.top = newY + 'px';
+                noBtn.style.transform = 'scale(1)'; // keep stable
+            }
+
+            // event listener: move away on hover (mouse enter)
+            noBtn.addEventListener('mouseenter', function(e) {
+                moveNoButton();
+            });
+
+            // also for touch devices: move on touch start
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();  // prevent any accidental double events
+                moveNoButton();
+            });
+
+            // also move when the button is clicked (NO way! can't catch me)
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                moveNoButton();
+                // also add a funny little shake
+                noBtn.style.transform = 'scale(0.9)';
+                setTimeout(() => { noBtn.style.transform = 'scale(1)'; }, 150);
+            });
+
+            // ---------- 3. YES BUTTON: show the secret love message and hide buttons/question? keep message but also hide yes/no? We'll hide the buttons and show message. ----------
+            function handleYes() {
+                // hide the yes and no buttons
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                
+                // hide the question (will you be my valentine?) – optional, you can keep or remove. 
+                // to keep it clean, we fade out question and show message
+                questionEl.style.opacity = '0.6';
+                questionEl.style.transition = 'opacity 0.3s';
+                // but we can also replace text? we keep it subtle
+                // show the love message
+                loveMsg.classList.add('show-message');
+                
+                // Optionally add extra hearts animation
+                // Also change card background to more intense love
+                document.querySelector('.valentine-card').style.background = 'rgba(255, 235, 240, 0.9)';
+                
+                // add extra message: "I know you would say yes" already in message. 
+                // you wanted: "I know you would will say yes." but we have "I know you would say yes." — fine tune:
+                // Override message exact phrasing: let's set exact requested text.
+                const msgSpan = loveMsg.querySelector('span');
+                msgSpan.innerHTML = '❤️ I know you would will say yes. ❤️'; // exact wording
+                // the rest remains: I love you so much our mommy! Happy valentines my forever valentine date.
+                // we keep as is.
+            }
+
+            yesBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                handleYes();
+            });
+
+            // also for touch
+            yesBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                handleYes();
+            });
+
+            // ---------- 4. EXTRA: keep balloons always moving, occasionally add one more? ----------
+            // add a new balloon every 3 seconds for fun (dynamic)
+            setInterval(function() {
+                if (container.children.length < 35) {  // not too many
+                    createHeartBalloon();
+                }
+            }, 3200);
+
+            // ---------- 5. Precaution: if NO button somehow gets out of view, reset fallback ----------
+            window.addEventListener('resize', function() {
+                // reset no button position to default inline style if it goes too far
+                // but we just let it be — it's part of the game.
+                // however, if it's far outside we can gently reset
+                const noBtnRect = noBtn.getBoundingClientRect();
+                if (noBtnRect.right < 0 || noBtnRect.left > window.innerWidth || noBtnRect.bottom < 0 || noBtnRect.top > window.innerHeight) {
+                    noBtn.style.left = '0px';
+                    noBtn.style.top = '0px';
+                }
+            });
+
+            // 6. initial message displayed with proper text; also ensure the NO button is relatively positioned
+            noBtn.style.position = 'relative';
+            noBtn.style.left = '0px';
+            noBtn.style.top = '0px';
+            
+            // fix for balloons overlapping text but we set pointer-events none on container, all good
+            // also heart balloon pseudo-elements show heart emoji
+            // add little love behind text
+
+            // 7. special touch: a few extra heart balloons with different emoji variation (optional)
+            function createAltBalloon() {
+                const altHeart = document.createElement('div');
+                altHeart.className = 'heart-balloon';
+                altHeart.style.left = Math.random() * 100 + '%';
+                altHeart.style.top = Math.random() * 100 + '%';
+                altHeart.style.background = '#ff8cae';
+                altHeart.style.transform = `rotate(45deg) scale(${0.7 + Math.random() * 1.2})`;
+                altHeart.style.animation = `float ${14 + Math.random() * 14}s infinite ease-in-out`;
+                altHeart.style.animationDelay = Math.random() * 6 + 's';
+                // different heart char
+                altHeart.setAttribute('data-emoji', '💖');
+                // hack: change pseudo before content? We'll replace via style? simpler: use after and before? 
+                // use ::before style override not straightforward, let's add extra span inside? better: we set inline style?
+                // quick fix: add extra attribute and style via data? but keep uniform: just add extra love.
+                container.appendChild(altHeart);
+            }
+            for (let i=0;i<5;i++) createAltBalloon(); // more variety
+            
+            // final: ensure message wording exactly as requested:
+            // "I know you would will say yes. I love you so much our mommy! Happy valentines my forever valentine date."
+            // we set inside yes click already. also set default in HTML but we override.
+            const defaultSpan = document.querySelector('#loveMessage span');
+            if(defaultSpan) {
+                defaultSpan.innerHTML = '❤️ I know you would will say yes. ❤️';
+            }
+            const messageDiv = document.getElementById('loveMessage');
+            // ensure the rest of text is correct
+            messageDiv.innerHTML = `<span>❤️ I know you would will say yes! ❤️</span>
+            I love you so much our mommy! <br>
+            Happy Valentine's my forever Valentines date! ❤️
+            <div class="sub-date">💕 forever & always 💕</div>`;
+        })();
+    </script>
+
+    <!-- tiny inline tweak to ensure no initial message visible -->
+    <style>
+        #loveMessage { display: none; }
+        .btn-no { transition: left 0.08s ease, top 0.08s ease, transform 0.1s; }
+        /* make sure container doesn't block clicks */
+        #balloon-container { pointer-events: none; }
+        .btn { transition: all 0.07s, left 0.05s, top 0.05s; cursor: pointer; }
+        /* extra love */
+        .heart-balloon { transition: transform 0.3s; }
+        .valentine-card { border: 6px solid rgba(255,200,210,0.7); }
+    </style>
+</body>
+</html>
